@@ -4,7 +4,7 @@ const Controller = () => {
     const init = (view, model) => {
         const { input, button, deleteButton, taskList} = view.createView();
 
-        button.addEventListener('click', () => addAddTaskHandler(model, view, input));
+        button.addEventListener('click', () => addTaskHandler(model, view, input));
         deleteButton.addEventListener('click', () => deleteCompletedTasksHandler(model, view));
         taskList.addEventListener('click', (e) => {changeTaskStatusHandler(e, view)});
 
@@ -20,7 +20,7 @@ const Controller = () => {
             }
     }   
 
-    const addAddTaskHandler = (model, view, input) => {
+    const addTaskHandler = (model, view, input) => {
         const text = input.value.trim();  
         if (text !== '') {
             const task = model.createTask(text);
@@ -31,14 +31,11 @@ const Controller = () => {
     }
 
     const deleteCompletedTasksHandler = (model, view) => {
-        console.log('Deleting completed tasks');
-        console.log('Current tasks:', tasks);
         tasks = model.removeTask(tasks);
-        console.log('Updated tasks:', tasks);
         view.renderTasks(tasks);
     }   
 
-    return { init, addTaskHandler: addAddTaskHandler, deleteCompletedTasksHandler, changeTaskStatusHandler};
+    return { init, addTaskHandler, deleteCompletedTasksHandler, changeTaskStatusHandler};
 }
 
 const app = Controller();
